@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MotoPG | Taller de Motos y Productos</title>
+  <meta name="description" content="MotoPG: Taller de motos, mantenciones, diagnóstico, reparación y venta de productos. Agenda por WhatsApp." />
+  <meta name="theme-color" content="#d10000" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MotoPG | Taller de Motos y Productos" />
+  <meta property="og:description" content="Reparación, mantención y venta de productos para tu moto. Agenda por WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0b0b0e;
+      --card:#111118;
+      --text:#f4f4f6;
+      --muted:#b8b8c6;
+      --red:#d10000;
+      --red2:#ff2a2a;
+      --line: rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(255,42,42,.20), transparent 55%),
+        radial-gradient(900px 500px at 90% 20%, rgba(209,0,0,.18), transparent 60%),
+        linear-gradient(180deg, #07070a, var(--bg));
+      line-height:1.25;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(10px);
+      background: rgba(7,7,10,.68);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:44px; height:44px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,42,42,.35), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      overflow:hidden;
+    }
+    .logo img{width:100%; height:100%; object-fit:cover}
+    .brand h1{font-size:16px; margin:0}
+    .brand p{margin:0; color:var(--muted); font-size:12px}
+
+    .links{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .chip{
+      padding:10px 12px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size:13px;
+    }
+    .chip:hover{border-color: rgba(255,42,42,.35)}
+    .cta{
+      padding:10px 14px;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:700;
+      font-size:13px;
+      box-shadow: 0 12px 30px rgba(209,0,0,.25);
+    }
+
+    .hero{padding:44px 0 22px}
+    .heroGrid{
+      display:grid; gap:18px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns:1fr}
+      .links{justify-content:flex-start}
+    }
+    .panel{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroLeft{padding:24px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(255,42,42,.25);
+      background: rgba(209,0,0,.08);
+      color:#ffd2d2;
+      font-size:13px;
+      margin-bottom:14px;
+    }
+    .title{
+      font-size:42px; margin:0 0 10px;
+      letter-spacing:-.02em;
+    }
+    .subtitle{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:52ch;
+    }
+    .heroBtns{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-weight:700;
+      font-size:14px;
+    }
+    .btnPrimary{
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .heroRight{
+      display:flex; flex-direction:column; gap:12px;
+      padding:16px;
+    }
+    .stat{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.22);
+    }
+    .stat b{display:block; font-size:14px}
+    .stat span{color:var(--muted); font-size:13px}
+
+    section{padding:22px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:10px; margin:0 0 14px;
+    }
+    .sectionTitle h2{margin:0; font-size:22px}
+    .sectionTitle p{margin:0; color:var(--muted); font-size:13px}
+
+    .grid3{display:grid; gap:14px; grid-template-columns:repeat(3, 1fr)}
+    .grid2{display:grid; gap:14px; grid-template-columns:repeat(2, 1fr)}
+    @media (max-width: 920px){
+      .grid3{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      .title{font-size:34px}
+    }
+
+    .card{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .pill{
+      font-size:12px; color:#f0f0f5;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+
+    .products .card{
+      position:relative;
+      overflow:hidden;
+    }
+    .tag{
+      position:absolute; top:12px; right:12px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(209,0,0,.14);
+      border:1px solid rgba(255,42,42,.25);
+      font-size:12px; color:#ffd2d2;
+    }
+    .price{margin-top:10px; font-weight:800}
+    .small{font-size:12px; color:var(--muted)}
+
+    .contactBox{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 920px){ .contactBox{grid-template-columns:1fr} }
+
+    .footer{
+      padding:22px 0 34px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* WhatsApp floating button */
+    .wa{
+      position:fixed; right:16px; bottom:16px; z-index:60;
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      background: linear-gradient(135deg, #00c853, #00a341);
+      color:white;
+      font-weight:900;
+      box-shadow: 0 16px 40px rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .wa span{font-size:14px}
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo" aria-label="Logo MotoPG">
+            <!-- Reemplaza el src por tu logo -->
+            <img src="logo-motopg.jpg" alt="MotoPG logo" onerror="this.style.display='none'; this.parentElement.textContent='MP'; this.parentElement.style.fontWeight='900';" />
+          </div>
+          <div>
+            <h1>MotoPG</h1>
+            <p>Taller de motos + productos</p>
+          </div>
+        </div>
+
+        <div class="links">
+          <a class="chip" href="#servicios">Servicios</a>
+          <a class="chip" href="#productos">Productos</a>
+          <a class="chip" href="#contacto">Contacto</a>
+          <a class="cta" href="https://wa.me/56900000000?text=Hola%20MotoPG%2C%20quiero%20cotizar%20un%20servicio%20para%20mi%20moto." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="panel heroLeft">
+          <div class="badge">⚡ Atención rápida · Diagnóstico · Repuestos</div>
+          <h2 class="title">Tu moto, <span style="color:var(--red2)">lista y perfecta</span> como debe ser.</h2>
+          <p class="subtitle">
+            En <b>MotoPG</b> hacemos mantención, reparación y diagnóstico. Además vendemos productos y repuestos para que tu moto quede al 100%.
+          </p>
+
+          <div class="heroBtns">
+            <a class="btn btnPrimary" href="https://wa.me/56900000000?text=Hola%20MotoPG%2C%20quiero%20agendar%20hora%20para%20mi%20moto." target="_blank" rel="noopener">Agendar por WhatsApp</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+            <a class="btn" href="#productos">Ver productos</a>
+          </div>
+
+          <div class="pillRow">
+            <div class="pill">✅ Trabajo garantizado</div>
+            <div class="pill">✅ Revisión profesional</div>
+            <div class="pill">✅ Venta de productos</div>
+          </div>
+        </div>
+
+        <div class="panel heroRight">
+          <div class="stat">
+            <b>🛠️ Servicios principales</b>
+            <span>Mantención · Frenos · Transmisión · Eléctrico · Diagnóstico</span>
+          </div>
+          <div class="stat">
+            <b>🧴 Productos</b>
+            <span>Aceites · Filtros · Pastillas · Cadenas · Accesorios</span>
+          </div>
+          <div class="stat">
+            <b>📍 Ubicación</b>
+            <span>Tu comuna, Santiago (editar)</span>
+          </div>
+          <div class="stat">
+            <b>⏰ Horario</b>
+            <span>Lun–Sáb: 10:00–19:00 (editar)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Servicios de Taller</h2>
+        <p>Trabajo limpio, rápido y con respaldo.</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>🔧 Mantención & afinamiento</h3>
+          <p>Cambio de aceite, filtros, bujías, revisión completa y puesta a punto.</p>
+        </div>
+        <div class="card">
+          <h3>🛑 Frenos & suspensión</h3>
+          <p>Pastillas, discos, purgado, retenes, horquilla y ajuste de suspensión.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Diagnóstico & eléctrico</h3>
+          <p>Revisión eléctrica, carga, sensores, fallas intermitentes y diagnóstico.</p>
+        </div>
+        <div class="card">
+          <h3>⛓️ Transmisión</h3>
+          <p>Kit de arrastre, piñón/corona, cadena, tensión y alineación.</p>
+        </div>
+        <div class="card">
+          <h3>🏍️ Reparación general</h3>
+          <p>Solución de ruidos, filtraciones, ajuste de motor y reparación integral.</p>
+        </div>
+        <div class="card">
+          <h3>🧾 Cotización transparente</h3>
+          <p>Te cotizamos antes de hacer el trabajo. Sin sorpresas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="products">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Productos y Repuestos</h2>
+        <p>Stock real (edita esta sección con tus productos).</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="tag">🔥 Más vendido</div>
+          <h3>Aceites & lubricantes</h3>
+          <p>Para calle, enduro y alto rendimiento.</p>
+          <div class="price">$—</div>
+          <div class="small">Consulta por marca y viscosidad.</div>
+        </div>
+
+        <div class="card">
+          <div class="tag">⚡ Stock</div>
+          <h3>Filtros & bujías</h3>
+          <p>Filtros de aceite/aire + bujías para varias cilindradas.</p>
+          <div class="price">$—</div>
+          <div class="small">Cotiza por modelo.</div>
+        </div>
+
+        <div class="card">
+          <div class="tag">🛑 Seguridad</div>
+          <h3>Pastillas & frenos</h3>
+          <p>Pastillas, líquido de freno y accesorios.</p>
+          <div class="price">$—</div>
+          <div class="small">Instalación en taller disponible.</div>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>¿Buscas un producto específico?</h3>
+          <p>Mándanos marca + modelo + año de tu moto y te decimos disponibilidad y precio al tiro.</p>
+          <div class="pillRow">
+            <a class="btn btnPrimary" href="https://wa.me/56900000000?text=Hola%20MotoPG%2C%20busco%20un%20producto%20para%20mi%20moto%3A%20(Marca%2FModelo%2FA%C3%B1o)%20" target="_blank" rel="noopener">Cotizar producto</a>
+            <a class="btn" href="#contacto">Ver contacto</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Venta + instalación</h3>
+          <p>Si compras con nosotros, puedes instalar en el taller (según producto). Así te vas listo.</p>
+          <div class="pillRow">
+            <div class="pill">✅ Instalación</div>
+            <div class="pill">✅ Ajuste</div>
+            <div class="pill">✅ Garantía</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Contacto</h2>
+        <p>Respondo rápido por WhatsApp.</p>
+      </div>
+
+      <div class="contactBox">
+        <div class="card">
+          <h3>📍 Dirección</h3>
+          <p>Escribe tu dirección aquí, Comuna, Santiago (o tu ciudad).</p>
+          <div style="height:10px"></div>
+          <h3>⏰ Horarios</h3>
+          <p>Lunes a Sábado: 10:00 – 19:00<br>Domingo: Cerrado</p>
+          <div style="height:12px"></div>
+          <a class="btn btnPrimary" href="https://wa.me/56900000000?text=Hola%20MotoPG%2C%20quiero%20cotizar%20y%20agendar%20hora." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+        </div>
+
+        <div class="card">
+          <h3>🗺️ Mapa</h3>
+          <p class="small">Pega aquí tu link de Google Maps (iframe) para que se vea directo.</p>
+          <div style="height:12px"></div>
+          <div style="border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(0,0,0,.25)">
+            <!-- Reemplaza el src del iframe por tu ubicación -->
+            <iframe
+              title="Mapa MotoPG"
+              src="https://www.google.com/maps?q=Santiago%20Chile&output=embed"
+              width="100%" height="320" style="border:0"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>© <span id="y"></span> <b>MotoPG</b> · Taller de motos y productos.</div>
+        <div class="small">Hecho para vender: WhatsApp + servicios + catálogo.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a class="wa" href="https://wa.me/56900000000?text=Hola%20MotoPG%2C%20quiero%20cotizar." target="_blank" rel="noopener" aria-label="WhatsApp MotoPG">
+    💬 <span>WhatsApp</span>
+  </a>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
